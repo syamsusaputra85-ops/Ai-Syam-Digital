@@ -1,0 +1,8 @@
+{
+  "name": "Syam Digital",
+  "description": "AI-powered content generation suite for social media marketing by Syam Digital.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
