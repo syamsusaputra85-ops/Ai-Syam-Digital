@@ -84,41 +84,15 @@ export const geminiService = {
       throw new Error("Limit harian tercapai. Silakan coba lagi besok.");
     }
 
-    const videoAi = new GoogleGenAI({ apiKey: (process.env as any).API_KEY || process.env.GEMINI_API_KEY || "" });
-
-    const operation = await videoAi.models.generateVideos({
-      model: 'veo-2.0-generate-001',
-      prompt,
-      config: {
-        numberOfVideos: 1,
-        resolution: config.resolution,
-        aspectRatio: config.aspectRatio,
-      },
-    });
-
-    return operation;
+    throw new Error("Fitur pembuatan video belum tersedia pada API key atau akun saat ini. Silakan gunakan fitur teks, gambar, atau suara.");
   },
 
   async pollVideoOperation(operationId: any) {
-    const videoAi = new GoogleGenAI({ apiKey: (process.env as any).API_KEY || process.env.GEMINI_API_KEY || "" });
-    return await videoAi.operations.getVideosOperation({ operation: operationId });
+    throw new Error("Fitur pembuatan video belum tersedia pada API key atau akun saat ini.");
   },
 
   async fetchVideo(uri: string) {
-    const apiKey = (process.env as any).API_KEY || process.env.GEMINI_API_KEY || "";
-    const response = await fetch(uri, {
-      method: 'GET',
-      headers: {
-        'x-goog-api-key': apiKey,
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch video: ${response.statusText}`);
-    }
-
-    const blob = await response.blob();
-    return URL.createObjectURL(blob);
+    throw new Error("Fitur pembuatan video belum tersedia pada API key atau akun saat ini.");
   },
 
   pcmToWav(pcmData: Uint8Array, sampleRate: number): Blob {
